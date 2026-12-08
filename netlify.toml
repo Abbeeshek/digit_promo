@@ -1,0 +1,49 @@
+[build]
+  publish = "."
+
+# Ensure ES modules (.mjs) always have explicit JavaScript MIME type
+[[headers]]
+  for = "/*.mjs"
+  [headers.values]
+    Content-Type = "application/javascript; charset=utf-8"
+
+[[headers]]
+  for = "/assets/*.mjs"
+  [headers.values]
+    Content-Type = "application/javascript; charset=utf-8"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Content-Type = "application/javascript; charset=utf-8"
+
+[[headers]]
+  for = "/assets/*.woff2"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*.framercms"
+  [headers.values]
+    Content-Type = "application/octet-stream"
+    Access-Control-Allow-Origin = "*"
+
+# Clean SPA routes for Framer legal subpages
+[[redirects]]
+  from = "/legal/*"
+  to = "/index.html"
+  status = 200
+
+# Stub Framer editor bar check so it never logs a 404
+[[redirects]]
+  from = "/assets/framer.com/edit"
+  to = "/assets/framer.com/edit.html"
+  status = 200
+  force = true
+
+# Custom 404 fallback
+[[redirects]]
+  from = "/*"
+  to = "/404/index.html"
+  status = 404
