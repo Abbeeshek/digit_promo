@@ -1,16 +1,24 @@
 [build]
   publish = "."
 
-# Ensure ES modules (.mjs) always have explicit JavaScript MIME type
+[build.processing]
+  skip_processing = true
+
+[build.processing.html]
+  pretty_urls = false
+
+# Explicit MIME types & caching mirroring server.mjs
 [[headers]]
   for = "/*.mjs"
   [headers.values]
     Content-Type = "application/javascript; charset=utf-8"
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/assets/*.mjs"
+  for = "/assets/**/*.mjs"
   [headers.values]
     Content-Type = "application/javascript; charset=utf-8"
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/*.js"
@@ -18,18 +26,106 @@
     Content-Type = "application/javascript; charset=utf-8"
 
 [[headers]]
-  for = "/assets/*.woff2"
+  for = "/assets/**/*.js"
+  [headers.values]
+    Content-Type = "application/javascript; charset=utf-8"
+
+[[headers]]
+  for = "/assets/**/*.woff2"
   [headers.values]
     Access-Control-Allow-Origin = "*"
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/assets/*.framercms"
+  for = "/assets/**/*.framercms"
   [headers.values]
     Content-Type = "application/octet-stream"
     Access-Control-Allow-Origin = "*"
 
-# Clean SPA routes for Framer legal subpages
+# Strip trailing slashes so Framer's router never sees /route/
+[[redirects]]
+  from = "/work/"
+  to = "/work"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/studio/"
+  to = "/studio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/whispers/"
+  to = "/whispers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact/"
+  to = "/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pricing/"
+  to = "/pricing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/work/:slug/"
+  to = "/work/:slug"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/whispers/:slug/"
+  to = "/whispers/:slug"
+  status = 301
+  force = true
+
+# Clean 200 rewrites without trailing-slash 301 redirects
+[[redirects]]
+  from = "/pricing"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/work"
+  to = "/work/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/work/:slug"
+  to = "/work/:slug/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/studio"
+  to = "/studio/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/whispers"
+  to = "/whispers/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/whispers/:slug"
+  to = "/whispers/:slug/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/404"
+  to = "/404/index.html"
+  status = 200
+
 [[redirects]]
   from = "/legal/*"
   to = "/index.html"
