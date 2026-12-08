@@ -78,6 +78,11 @@ const server = http.createServer((req, res) => {
 
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Accept-Ranges', 'bytes');
+  if (reqPath.startsWith('/assets/') && ext !== '.html') {
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  } else if (ext === '.html') {
+    res.setHeader('Cache-Control', 'no-cache');
+  }
 
   // Handle Framer CMS ?range=start-end[,start2-end2] query parameter
   const rangeParam = urlObj.searchParams.get('range');
